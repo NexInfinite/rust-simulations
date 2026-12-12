@@ -50,14 +50,24 @@ fn camera_setup(
     ));
 }
 
+// Honestly feel like the amount of queries here is going to slow down dragging a lot
+// as I think its called on every frame. Maybe in the future condense this or at least
+// make it more efficient.
 fn controls(
     mut materials: ResMut<Assets<GridShader>>,
     mut evr_scroll: MessageReader<MouseWheel>,
     mut evr_motion: MessageReader<MouseMotion>,
+    mut test: Query<&Interaction, With<Node>>,
     mouse: Res<ButtonInput<MouseButton>>,
     input: Res<ButtonInput<KeyCode>>,
     time: Res<Time>,
 ) {
+    for interaction in &mut test {
+        if matches!(interaction, Interaction::Pressed) {
+            return;
+        }
+    }
+
     for material in materials.iter_mut() {
         // Scroll Zoom
         for ev in evr_scroll.read() {
@@ -68,9 +78,11 @@ fn controls(
 
         // Mouse panning
         for ev in evr_motion.read() {
-            if mouse.pressed(MouseButton::Left) {
-                material.1.camera_offset -= ev.delta;
+            if !mouse.pressed(MouseButton::Left) {
+                continue;
             }
+
+            material.1.camera_offset -= ev.delta;
         }
 
         // Input Zoom
