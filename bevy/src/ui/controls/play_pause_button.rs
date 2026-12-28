@@ -1,7 +1,6 @@
 use bevy::{
     color::palettes::css::{BLACK, WHITE},
     prelude::*,
-    text::{FontFeatureTag, FontFeatures, FontFeaturesBuilder},
 };
 
 use crate::resources::{global::*, simulation_timing::SimulationTiming};
@@ -9,7 +8,7 @@ use crate::resources::{global::*, simulation_timing::SimulationTiming};
 #[derive(Component)]
 pub struct PlayPauseButton;
 
-pub fn create_play_pause_button(asset_server: Res<AssetServer>) -> impl Bundle + use<> {
+pub fn create_play_pause_button() -> impl Bundle + use<> {
     (
         Button,
         Node {

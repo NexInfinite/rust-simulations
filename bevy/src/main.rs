@@ -2,7 +2,6 @@
 #![allow(clippy::type_complexity)]
 
 use bevy::{
-    asset::load_internal_binary_asset,
     prelude::*,
     window::{PresentMode, WindowPlugin},
 };
