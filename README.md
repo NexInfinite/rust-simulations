@@ -18,6 +18,8 @@ This repository holds simulations and animations I've made in rust using bevy. T
 </details>
 
 
+# Licenses
+- Font: [JetBrains Mono NerdFont](https://www.jetbrains.com/lp/mono/)
 
 
 # AI Usage
