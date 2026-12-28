@@ -12,7 +12,6 @@ pub fn create() -> impl Bundle + use<> {
     (
         Button,
         Node {
-            // min_width: Val::Px(120.0),
             padding: PADDING_LARGE,
             border: OUTLINE,
             justify_content: JustifyContent::Center,
