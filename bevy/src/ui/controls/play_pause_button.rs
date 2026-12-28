@@ -8,7 +8,7 @@ use crate::resources::{global::*, simulation_timing::SimulationTiming};
 #[derive(Component)]
 pub struct PlayPauseButton;
 
-pub fn create_play_pause_button() -> impl Bundle + use<> {
+pub fn create() -> impl Bundle + use<> {
     (
         Button,
         Node {

@@ -8,7 +8,7 @@ use crate::resources::{global::*, simulation_timing::*};
 #[derive(Component)]
 pub struct TimeLabel;
 
-pub fn create_time_label() -> impl Bundle + use<> {
+pub fn create() -> impl Bundle + use<> {
     (
         Node {
             padding: PADDING_LARGE,

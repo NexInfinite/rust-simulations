@@ -11,7 +11,7 @@ use crate::{
 #[derive(Component)]
 pub struct ChangeSimButton;
 
-pub fn create_options_button() -> impl Bundle + use<> {
+pub fn create() -> impl Bundle + use<> {
     (
         Button,
         Node {

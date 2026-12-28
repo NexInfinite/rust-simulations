@@ -53,12 +53,12 @@ fn create_bottom_bar() -> impl Bundle + use<> {
                     ..default()
                 },
                 children![
-                    play_pause_button::create_play_pause_button(),
-                    rewind_button::create_rewind_button(),
-                    time_label::create_time_label(),
+                    play_pause_button::create(),
+                    rewind_button::create(),
+                    time_label::create(),
                 ],
             ),
-            options_button::create_options_button(),
+            options_button::create(),
         ],
     )
 }

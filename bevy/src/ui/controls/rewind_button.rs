@@ -8,7 +8,7 @@ use crate::resources::{global::*, simulation_timing::SimulationTiming};
 #[derive(Component)]
 pub struct RewindButton;
 
-pub fn create_rewind_button() -> impl Bundle + use<> {
+pub fn create() -> impl Bundle + use<> {
     (
         Button,
         Node {
