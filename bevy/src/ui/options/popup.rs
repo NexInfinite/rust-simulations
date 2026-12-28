@@ -21,7 +21,7 @@ pub struct UiOptionsPopup;
 pub struct OptionsPopup;
 
 #[derive(Component)]
-pub struct OptionsPopupPannel;
+pub struct OptionsPopupPanel;
 
 impl Plugin for UiOptionsPopup {
     fn build(&self, app: &mut App) {
@@ -63,7 +63,7 @@ fn on_popup_spawned(
         });
 }
 
-fn on_panel_spawned(add: On<Add, OptionsPopupPannel>, mut commands: Commands) {
+fn on_panel_spawned(add: On<Add, OptionsPopupPanel>, mut commands: Commands) {
     // Clicks inside the panel, which is smaller than the popup
     // Popup = entire screen
     // Pannel = a part of the popup which is what the user thinks of as a "popup", ik bad naming
@@ -91,7 +91,7 @@ pub fn create_sim_popup() -> impl Bundle + use<> {
         BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.7)),
         GlobalZIndex(100),
         children![(
-            OptionsPopupPannel,
+            OptionsPopupPanel,
             Interaction::default(),
             Node {
                 width: Val::Percent(70.0),

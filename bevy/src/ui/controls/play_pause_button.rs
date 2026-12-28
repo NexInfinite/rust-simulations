@@ -1,6 +1,7 @@
 use bevy::{
     color::palettes::css::{BLACK, WHITE},
     prelude::*,
+    text::{FontFeatureTag, FontFeatures, FontFeaturesBuilder},
 };
 
 use crate::resources::{global::*, simulation_timing::SimulationTiming};
@@ -8,11 +9,11 @@ use crate::resources::{global::*, simulation_timing::SimulationTiming};
 #[derive(Component)]
 pub struct PlayPauseButton;
 
-pub fn create_play_pause_button() -> impl Bundle + use<> {
+pub fn create_play_pause_button(asset_server: Res<AssetServer>) -> impl Bundle + use<> {
     (
         Button,
         Node {
-            min_width: Val::Px(120.0),
+            // min_width: Val::Px(120.0),
             padding: PADDING_LARGE,
             border: OUTLINE,
             justify_content: JustifyContent::Center,
@@ -22,7 +23,7 @@ pub fn create_play_pause_button() -> impl Bundle + use<> {
         BorderColor::all(Color::from(WHITE)),
         BackgroundColor(Color::from(BLACK)),
         children![(
-            Text::new("Paused"),
+            Text::new("No Playing State"),
             TextFont {
                 font_size: FONT_LARGE,
                 ..default()
@@ -56,9 +57,9 @@ pub fn sync_button_label(
     for children in &mut button_query {
         let mut text = text_query.get_mut(children[0]).unwrap();
         **text = if simulation_timing.paused {
-            "Paused".to_string()
+            String::from("\u{F04B}")
         } else {
-            "Playing".to_string()
+            String::from("\u{F04C}")
         }
     }
 }

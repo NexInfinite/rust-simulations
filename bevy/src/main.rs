@@ -2,6 +2,7 @@
 #![allow(clippy::type_complexity)]
 
 use bevy::{
+    asset::load_internal_binary_asset,
     prelude::*,
     window::{PresentMode, WindowPlugin},
 };
@@ -32,6 +33,7 @@ fn main() {
         ..default()
     }));
     app.insert_resource(add_environmental_flags());
+    app.add_systems(Startup, change_default_font);
 
     // Default, UI, and timings
     app.add_plugins((ui::plugin::UiPlugin, simulations::plugin::SimulationsPlugin));
@@ -65,4 +67,10 @@ fn window_exit(input: Res<ButtonInput<KeyCode>>, mut exit: MessageWriter<AppExit
     if input.just_pressed(KeyCode::Escape) {
         exit.write(AppExit::Success);
     }
+}
+
+fn change_default_font(mut fonts: ResMut<Assets<Font>>) {
+    let bytes = include_bytes!("../assets/fonts/jb-mono-regular.ttf").to_vec();
+    let font = Font::from_bytes(bytes);
+    let _ = fonts.insert(&Handle::<Font>::default(), font);
 }

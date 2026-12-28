@@ -29,11 +29,11 @@ impl Plugin for UiBottomBar {
     }
 }
 
-fn startup(mut commands: Commands) {
-    commands.spawn(create_bottom_bar());
+fn startup(mut commands: Commands, asset_server: Res<AssetServer>) {
+    commands.spawn(create_bottom_bar(asset_server));
 }
 
-fn create_bottom_bar() -> impl Bundle + use<> {
+fn create_bottom_bar(asset_server: Res<AssetServer>) -> impl Bundle + use<> {
     (
         Node {
             justify_content: JustifyContent::SpaceBetween,
@@ -52,7 +52,7 @@ fn create_bottom_bar() -> impl Bundle + use<> {
                     ..default()
                 },
                 children![
-                    play_pause_button::create_play_pause_button(),
+                    play_pause_button::create_play_pause_button(asset_server),
                     time_label::create_time_label(),
                 ],
             ),
