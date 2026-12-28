@@ -2,7 +2,7 @@ use bevy::prelude::*;
 
 use crate::{
     resources::global::*,
-    ui::controls::{options_button, play_pause_button, time_label},
+    ui::controls::{options_button, play_pause_button, rewind_button, time_label},
 };
 
 pub struct UiBottomBar;
@@ -15,12 +15,13 @@ impl Plugin for UiBottomBar {
         app.add_systems(Update, options_button::click);
         app.add_systems(Update, options_button::keybinds.run_if(main_in_focus));
 
-        // Play/Pause systems
+        // Timing systems
         app.add_systems(
             Update,
             (
                 play_pause_button::click,
                 play_pause_button::sync_button_label,
+                rewind_button::click,
             ),
         );
 
@@ -53,6 +54,7 @@ fn create_bottom_bar() -> impl Bundle + use<> {
                 },
                 children![
                     play_pause_button::create_play_pause_button(),
+                    rewind_button::create_rewind_button(),
                     time_label::create_time_label(),
                 ],
             ),
